@@ -15,6 +15,7 @@ import { initGenerator } from "./generator.js";
 import { initDraw } from "./draw.js";
 import { initShell, showView } from "./shell.js";
 import { refreshAll, markReady } from "./refresh.js";
+import { registerSW, initInstall } from "./pwa.js";
 
 if (new URLSearchParams(location.search).get("view") === "projector") {
   runProjector();
@@ -28,5 +29,9 @@ if (new URLSearchParams(location.search).get("view") === "projector") {
   syncBindings();
   refreshAll();
   updateUndoBtns();
-  showView(ls.get(LS.view) === "draw" ? "draw" : "design");
+  // 桌面圖示的捷徑（右鍵 →「抽獎」）會帶 ?view=draw
+  const want = new URLSearchParams(location.search).get("view");
+  showView((want || ls.get(LS.view)) === "draw" ? "draw" : "design");
+  initInstall();
+  registerSW();
 }

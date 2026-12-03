@@ -119,3 +119,5 @@ window.addEventListener("storage", (e) => {
   try { W = JSON.parse(e.newValue || "{}").winners || []; shown = null; render(); } catch (err) { /* 忽略 */ }
 });
 start();
+// 抽獎網址也能離線打開（例如活動現場網路不穩）
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
