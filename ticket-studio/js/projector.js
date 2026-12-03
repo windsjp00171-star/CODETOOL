@@ -1,7 +1,7 @@
 // 投影視窗（?view=projector）：只顯示得獎畫面，跟主視窗同步。
 import { SHOW_CH, LS } from "./constants.js";
 import { $, el, ls } from "./util.js";
-import { renderGroups } from "./showlist.js";
+import { renderGroups, fitShow } from "./showlist.js";
 
 export const CONFETTI = ["#00a0e0", "#e6007e", "#ffe500", "#ffffff", "#00a0e0", "#e6007e"];
 
@@ -42,6 +42,7 @@ export function runProjector() {
 
   const bc = "BroadcastChannel" in window ? new BroadcastChannel(SHOW_CH) : null;
   let lastId = null;
+  window.addEventListener("resize", () => fitShow($("show")));
   function render(m) {
     if (!m || m.type === "hello" || m.id === lastId) return;
     lastId = m.id;
@@ -56,6 +57,7 @@ export function runProjector() {
     big.classList.toggle("is-name", !!m.names); $("showList").classList.toggle("is-name", !!m.names);
     if (m.anim === "pop") { big.classList.remove("pop"); void big.offsetWidth; big.classList.add("pop"); confetti(document.body); }
     renderGroups($("showList"), m.groups || (m.list ? [{ name: "", cur: true, items: m.list }] : []));
+    fitShow($("show"));
   }
   try { render(JSON.parse(ls.get(SHOW_CH))); } catch (e) { /* 還沒有畫面 */ }
   if (bc) {

@@ -78,14 +78,17 @@
 .show .grp-items span { font-family: var(--font-num); padding: 3px 12px; border: 1px solid rgba(255, 255, 255, 0.35); font-size: var(--fs-lg); font-variant-numeric: tabular-nums; }
 .show .list.dense .grp-items span { font-size: var(--fs-md); padding: 2px 8px; }
 .show .list.xdense .grp-items span { font-size: var(--fs-sm); padding: 1px 6px; }
-.show:fullscreen { justify-content: center; }
-.show:fullscreen .title { font-size: 2.6vw; }
-.show:fullscreen .prize { font-size: 5vw; }
-.show:fullscreen .prog { font-size: 2vw; }
-.show:fullscreen .big { font-size: 18vw; }
-.show:fullscreen .name { font-size: 5vw; }
-.show:fullscreen .code { font-size: 2.4vw; }
-.show:fullscreen .list span { font-size: 2vw; }
+.show:fullscreen { justify-content: center; overflow: hidden; gap: calc(10px * var(--fit, 1)); }
+.show:fullscreen .title { font-size: calc(2.6vw * var(--fit, 1)); }
+.show:fullscreen .prize { font-size: calc(5vw * var(--fit, 1)); }
+.show:fullscreen .prog { font-size: calc(2vw * var(--fit, 1)); }
+.show:fullscreen .big { font-size: calc(18vw * var(--fit, 1)); }
+.show:fullscreen .name { font-size: calc(5vw * var(--fit, 1)); }
+.show:fullscreen .code { font-size: calc(2.4vw * var(--fit, 1)); }
+.show:fullscreen .grp-items span { font-size: calc(2vw * var(--fit, 1)); }
+.show:fullscreen .grp-name { font-size: calc(1.8vw * var(--fit, 1)); }
+.show:fullscreen .list.dense .grp-items span { font-size: calc(1.5vw * var(--fit, 1)); }
+.show:fullscreen .list.xdense .grp-items span { font-size: calc(1.1vw * var(--fit, 1)); }
 
 /* ---------- 登記 ---------- */
 .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 14px; }
@@ -129,17 +132,19 @@ table.win tr.absent td:last-child, table.win tr.absent td:nth-last-child(2) { te
 /* ---------- 獨立投影視窗 ---------- */
 body.projector { background: var(--rich-black); overflow: hidden; }
 body.projector > :not(#show):not(.cf):not(#projHint):not(#stageBar):not(#stageMsg) { display: none !important; }
-body.projector #show { position: fixed; inset: 0; min-height: 100vh; gap: 1.6vh; box-shadow: none; }
-body.projector #show .title { font-size: 3vw; }
-body.projector #show .prize { font-size: 5.5vw; }
-body.projector #show .prog { font-size: 2vw; }
-body.projector #show .big { font-size: 19vw; }
-body.projector #show .name { font-size: 5vw; }
-body.projector #show .code { font-size: 2.4vw; }
-body.projector #show .grp-items span { font-size: 2.2vw; }
-body.projector #show .grp-name { font-size: 2vw; }
-body.projector #show .list.dense .grp-items span { font-size: 1.6vw; }
-body.projector #show .list.xdense .grp-items span { font-size: 1.15vw; }
+body.projector #show { position: fixed; inset: 0; min-height: 100vh; gap: calc(1.6vh * var(--fit, 1)); box-shadow: none; overflow: hidden; }
+/* 抽獎網址頁：下面留出右下角按鈕的高度，得獎名單不會被按鈕擋住 */
+body.stage #show { padding-bottom: calc(64px + 4vh); }
+body.projector #show .title { font-size: calc(3vw * var(--fit, 1)); }
+body.projector #show .prize { font-size: calc(5.5vw * var(--fit, 1)); }
+body.projector #show .prog { font-size: calc(2vw * var(--fit, 1)); }
+body.projector #show .big { font-size: calc(19vw * var(--fit, 1)); }
+body.projector #show .name { font-size: calc(5vw * var(--fit, 1)); }
+body.projector #show .code { font-size: calc(2.4vw * var(--fit, 1)); }
+body.projector #show .grp-items span { font-size: calc(2.2vw * var(--fit, 1)); }
+body.projector #show .grp-name { font-size: calc(2vw * var(--fit, 1)); }
+body.projector #show .list.dense .grp-items span { font-size: calc(1.6vw * var(--fit, 1)); }
+body.projector #show .list.xdense .grp-items span { font-size: calc(1.15vw * var(--fit, 1)); }
 body.projector #show .reg { width: 3vw; height: 3vw; min-width: 24px; min-height: 24px; }
 body.projector #show .show-bar { height: 1.2vh; }
 body.projector.idle, body.projector.idle * { cursor: none; }
@@ -178,8 +183,8 @@ body.projector.idle, body.projector.idle * { cursor: none; }
 .pick-n select { width: auto; }
 /* 投影上顯示名字：名字比號碼長，字小一點、可以換行 */
 .show .big.is-name { font-family: inherit; font-size: clamp(44px, 7.5vw, 112px); line-height: 1.15; max-width: 92%; overflow-wrap: anywhere; letter-spacing: 0.04em; }
-.show:fullscreen .big.is-name { font-size: 11vw; }
-body.projector #show .big.is-name { font-size: 12vw; }
+.show:fullscreen .big.is-name { font-size: calc(11vw * var(--fit, 1)); }
+body.projector #show .big.is-name { font-size: calc(12vw * var(--fit, 1)); }
 .show .list.is-name .grp-items span { font-family: inherit; }
 #pgLine .bad-line { display: block; margin-top: 4px; color: var(--danger); font-weight: 600; }
 .pick-tip { font-size: var(--fs-xs); color: var(--mat-ink); opacity: 0.8; }

@@ -3,7 +3,7 @@
 // 不用 confirm()：放在簡報裡時對話框可能被擋，危險的動作改成「再按一次確認」。
 import { $, ls, downloadCSV } from "./util.js";
 import { confetti } from "./projector.js";
-import { renderGroups } from "./showlist.js";
+import { renderGroups, fitShow } from "./showlist.js";
 import { unpackStage, stageKey } from "./stagelink.js";
 
 const code = location.hash.slice(1);
@@ -39,6 +39,7 @@ function render() {
   }
   renderGroups($("showList"), prizes.map((p, i) => ({ name: p.name, cur: i === di,
     items: W.filter((w) => w.p === i && w.s === "ok").map((w) => w.name) })).filter((g) => g.items.length));
+  fitShow($("show"));
   $("sbAbsent").disabled = !W.some((w) => w.s === "ok");
 }
 
@@ -112,6 +113,7 @@ async function start() {
   $("stageBar").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") setTimeout(() => e.target.blur(), 0); });
 }
 // 另一個分頁抽了，這邊也跟著更新（例如同工開了兩個視窗）
+window.addEventListener("resize", () => { if (people) fitShow($("show")); });
 window.addEventListener("storage", (e) => {
   if (e.key !== KEY || rolling) return;
   try { W = JSON.parse(e.newValue || "{}").winners || []; shown = null; render(); } catch (err) { /* 忽略 */ }

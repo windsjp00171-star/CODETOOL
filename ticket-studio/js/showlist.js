@@ -13,3 +13,15 @@ export function renderGroups(host, groups) {
     el("div", { className: "grp-items" }, ...g.items.map((t) => el("span", null, t))))));
 }
 export const readGroups = (host) => { try { return JSON.parse(host.dataset.groups || "[]"); } catch (e) { return []; } };
+
+// 投影畫面（整個視窗那麼大）放不下時，把字一起等比例縮小，直到得獎名單整個看得到。
+// 只對投影視窗／抽獎網址頁有用；主畫面裡的預覽會自己長高，不需要縮。
+export function fitShow(show) {
+  if (getComputedStyle(show).position !== "fixed") { show.style.removeProperty("--fit"); return; }
+  let fit = 1;
+  show.style.setProperty("--fit", "1");
+  while (show.scrollHeight > show.clientHeight + 1 && fit > 0.35) {
+    fit = +(fit - 0.05).toFixed(2);
+    show.style.setProperty("--fit", String(fit));
+  }
+}

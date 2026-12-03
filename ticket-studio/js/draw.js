@@ -7,7 +7,7 @@ import { $, num, el, ls, randomId, downloadCSV, infoLine, setMarked } from "./ut
 import { buildNumbers, parseRanges, codeFor, usesCode, recordLabel, isList, padNumber, parseList, mainColumn, tableToTSV } from "./numbers.js";
 import { app } from "./state.js";
 import { createGrid } from "./grid.js";
-import { renderGroups } from "./showlist.js";
+import { renderGroups, fitShow } from "./showlist.js";
 import { packStage } from "./stagelink.js";
 import { pushShow, initShowChannel, openProjector, NEXT_KEYS } from "./show.js";
 import { icon } from "./icons.js";
@@ -221,6 +221,7 @@ function renderDrawStatus() {
   // 下方列出所有獎項的得獎者（依抽獎順序分類），正在抽的那一組最亮
   renderGroups($("showList"), D.prizes.map((p) => ({ name: p.name, cur: !!disp && p.id === disp.id,
     items: D.winners.filter((w) => w.prizeId === p.id && w.status === "ok").map((w) => w.num) })).filter((g) => g.items.length));
+  fitShow($("show")); // 「本畫面全螢幕」時放不下就縮小
   $("showList").classList.toggle("is-name", byList());
 
   // 統計
@@ -502,6 +503,8 @@ export function initDraw() {
     D.people = app.S.data.list; saveDraw(); syncPeople(); renderDrawStatus(); markStale();
   };
   $("btnProjector").onclick = openProjector;
+  document.addEventListener("fullscreenchange", () => fitShow($("show")));
+  window.addEventListener("resize", () => fitShow($("show")));
   $("btnFull").onclick = () => {
     if (document.fullscreenElement) document.exitFullscreen();
     else $("show").requestFullscreen?.().catch(() => alert("這個瀏覽器不支援全螢幕。"));
