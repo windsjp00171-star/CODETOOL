@@ -1,3 +1,7 @@
+
+
+[![RepoDoctor](https://repodoctor-psi.vercel.app/badge/8541aa1d-39cd-4426-a8b5-89881dd4ba13.svg)](https://repodoctor-psi.vercel.app/?ref=badge)
+
 # CODETOOL
 
 免費、在瀏覽器裡就能用的小工具。不用註冊、不用安裝，資料只存在使用者自己的瀏覽器。
