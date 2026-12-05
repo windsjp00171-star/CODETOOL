@@ -241,6 +241,13 @@ export function initEditor() {
   $("mbFont").addEventListener("change", async () => {
     const f = selectedField(); if (!f) return;
     f.font = $("mbFont").value;
+    // 號碼：主券和存根是同一個號碼，字型一起換（不然存根還是舊字型，要一個一個改）
+    const isNum = (x) => /\{n\}/.test(x.tpl || "");
+    const others = isNum(f) ? app.S.fields.filter((x) => x !== f && isNum(x) && x.font !== f.font) : [];
+    others.forEach((x) => { x.font = f.font; });
+    const note = $("mbNote"); clearTimeout(note._t);
+    note.hidden = !others.length;
+    if (others.length) { note.textContent = `存根等其他 ${others.length} 個號碼也一起換了`; note._t = setTimeout(() => { note.hidden = true; }, 3500); }
     fillFieldForm(); renderEditor(); schedulePreview(); save();
     if (await ensureFieldFonts(true)) { renderEditor(); schedulePreview(); }
   });

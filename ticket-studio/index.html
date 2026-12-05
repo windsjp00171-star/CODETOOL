@@ -199,7 +199,7 @@
         <div class="step-no" aria-hidden="true"><span>3</span></div>
         <div class="step-body">
           <h2>下載列印</h2>
-          <p class="wait-note" hidden>先完成第 1 步放上圖片</p>
+          <p class="wait-note" hidden>先完成第 1 步放上圖片（不用圖片、直接印白紙也可以下載）</p>
           <div class="inline-fields">
             <label class="box-field paper-field"><span>紙張</span><select data-bind="layout.paper"><option value="A4">A4</option><option value="A3">A3</option><option value="B4">B4</option><option value="Letter">Letter</option></select></label>
           </div>
@@ -413,6 +413,7 @@
               <label title="顏色"><input type="color" id="mbColor" aria-label="顏色" /></label>
               <button type="button" id="mbDel" title="刪除這個欄位">刪除</button>
               <button type="button" id="mbMore" title="到左邊看這個文字的所有設定">更多</button>
+              <span id="mbNote" class="mb-note" role="status" hidden></span>
             </div>
             <div class="stage" id="stage">
               <canvas id="stageBg"></canvas>
