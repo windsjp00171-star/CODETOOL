@@ -2,7 +2,8 @@
 import { ensureFieldFonts } from "./fonts.js";
 import { $, num, el, tick, downloadBlob, downloadCSV, setStatus } from "./util.js";
 import { app, newSeed } from "./state.js";
-import { buildNumbers, fieldText, outName, codeFor } from "./numbers.js";
+import { buildNumbers, fieldText, outName, codeFor, isList, whoIs } from "./numbers.js";
+import { isSampleList } from "./constants.js";
 import { computeLayout, ticketIndex, cutGeometry, ticketSize, stackInfo } from "./geometry.js";
 import { renderField, makeBgFull, bgCrop, cropCanvas } from "./render.js";
 import { refreshAll } from "./refresh.js";
@@ -23,6 +24,7 @@ function preflight() {
   if (err) { alert(err); return null; }
   if (!nums.length) { alert("沒有可輸出的編號。"); return null; }
   if (!app.bgImg && !app.S.out.noBg && !confirm("尚未載入底圖，要直接印在白紙上嗎？")) return null;
+  if (isList() && isSampleList(app.S.data.list) && !confirm("名單還是範例名字（進發、建志…），不是你的名單。\n確定要用範例名字印出來嗎？\n\n要換名單：到第 2 步把 Excel 名單貼到表格第一格。")) return null;
   return nums;
 }
 
@@ -80,9 +82,10 @@ export async function exportPdf() {
     doc.save(`${outName()}_${fileRange(nums)}.pdf`);
     setBusy(false, `已下載 PDF：${pages} 頁、${nums.length} 張。列印時請選「實際大小 / 100%」。`);
     $("printDlgTitle").textContent = `PDF 已下載（${pages} 頁、${nums.length} 張）`;
-    const stk = stackInfo(nums, L), li = $("printDlgStack");
+    const list = isList();
+    const stk = stackInfo(nums, L, list ? whoIs : undefined), li = $("printDlgStack");
     li.hidden = !stk;
-    if (stk) li.replaceChildren(el("b", null, `裁好後會有 ${stk.length} 疊`), "（每頁同一個位置的券疊成一疊）。依序疊起來就是連號：",
+    if (stk) li.replaceChildren(el("b", null, `裁好後會有 ${stk.length} 疊`), list ? "（每頁同一個位置的券疊成一疊）。依序疊起來就是名單的順序：" : "（每頁同一個位置的券疊成一疊）。依序疊起來就是連號：",
       el("ol", { className: "stack-list" }, ...stk.map((t) => el("li", null, t))));
     try { $("printDlg").showModal(); } catch (e) { /* 已開啟 */ }
   } catch (e) {

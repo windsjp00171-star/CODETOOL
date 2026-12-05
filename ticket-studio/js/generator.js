@@ -1,5 +1,5 @@
 // 幫我做一張：用文字＋風格（或 AI 背景）直接產生券的底圖，並把號碼放到「No.」線上。
-import { FONTS, PT_MM, THEMES, SIZES } from "./constants.js";
+import { FONTS, PT_MM, THEMES, SIZES, SAMPLE_LIST } from "./constants.js";
 import { $, clamp, num, el, setStatus, measureCtx } from "./util.js";
 import { app, defaultField } from "./state.js";
 import { bleedMm, ticketSize, autoLayout, bestLayout } from "./geometry.js";
@@ -15,8 +15,6 @@ const GEN_FONT = FONTS[0].v;
 function rng(seed) {
   return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-// 名單券的範例名單（使用者還沒匯入名單時用）
-const SAMPLE_LIST = "小組\t姓名\n腓立比小組\t進發\n腓立比小組\t建志\n毘努伊勒小組\t淑閔\n加利利小組\t阿蘭\n伯特利小組\t惠子\n多加小組\t淑如";
 
 // 版型：沒設定過時，依舊設定推算
 export function genLayout(o) {

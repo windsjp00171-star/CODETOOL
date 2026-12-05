@@ -1,8 +1,8 @@
 // 三步驟面板（簡易模式）：① 放圖 ② 放號碼 ③ 下載列印。
-import { PRESETS } from "./constants.js";
+import { PRESETS, isSampleList } from "./constants.js";
 import { $, num, el, infoLine } from "./util.js";
 import { app, defaultField } from "./state.js";
-import { buildNumbers, isList, parseList, tableToTSV } from "./numbers.js";
+import { buildNumbers, isList, parseList, tableToTSV, whoIs } from "./numbers.js";
 import { syncNameGrid, initNameGrid, startList } from "./namegrid.js";
 import { computeLayout, fitChoices, ticketIndex } from "./geometry.js";
 import { applyPreset, chooseFit, syncBindings } from "./settings.js";
@@ -29,6 +29,11 @@ export function updateSimpleUI() {
   $("sFromLabel").textContent = hasNum ? "從幾號" : "從";
   $("sToLabel").textContent = hasNum ? "到幾號" : "到";
   $("sNoNumHint").hidden = list || hasNum;
+  // 號碼位數：完整面板可以設到 12 位，簡易選單沒有的就臨時補一個選項
+  $("sDigitsBox").hidden = !hasNum;
+  const dSel = $("sDigitsBox").querySelector("select"), dv = String(S.num.digits ?? "");
+  if (dv && ![...dSel.options].some((o) => o.value === dv)) dSel.append(new Option("0".repeat(Math.max(0, +dv - 1)) + "1", dv));
+  dSel.value = dv;
   $("sAddNum").lastChild.textContent = hasNum ? "再加一個號碼（例如存根）" : "加一個號碼";
   document.querySelectorAll('input[name="sMode"]').forEach((r) => {
     r.checked = r.value === (list ? "list" : "seq");
@@ -36,9 +41,12 @@ export function updateSimpleUI() {
   });
   if (list) {
     const { headers, records } = parseList(S.data.list);
-    $("sListLine").textContent = records.length
+    const line = $("sListLine");
+    line.textContent = records.length
       ? `共 ${records.length} 行，每行印一張。欄位：${headers.join("、")}。`
       : "還沒有名單：在表格裡打字，或從 Excel 貼上。";
+    line.classList.toggle("is-sample", isSampleList(S.data.list));
+    if (isSampleList(S.data.list)) line.textContent = "⚠ 上面是範例名字，不是你的名單。從 Excel 複製名單貼到第一格，會整份換掉；或按「清空名單」自己打。";
     syncNameGrid();
   }
 
@@ -65,12 +73,18 @@ export function updateSimpleUI() {
   // 號碼排列：疊切（裁好疊起來就連號）或每頁依序
   $("sOrder").hidden = L.perPage < 2 || nums.length <= L.perPage;
   if (!$("sOrder").hidden) {
-    const first = L.slots.map((_, s) => ticketIndex(L, 0, s, pages)).filter((i) => i < nums.length).map((i) => nums[i]);
-    const pageFirst = nums.slice(0, L.perPage);
-    $("sOrderStackHint").textContent = S.layout.stackCut
-      ? `第 1 頁是 ${first.join("、")}。整疊一起裁，再把 ${Math.min(L.perPage, nums.length)} 疊依序疊好，就是 ${nums[0]}～${nums[nums.length - 1]} 連號，不用一張張整理。`
-      : "整疊一起裁，再把各疊依序疊好就是連號，不用一張張整理。";
-    $("sOrderPageHint").textContent = `第 1 頁是 ${pageFirst.join("、")}。裁好後要一張一張整理順序。`;
+    // 名單券關心的是「名字的順序」（同一組的人在一起，方便分發），不是號碼
+    const lab = list ? whoIs : (x) => x;
+    const first = L.slots.map((_, s) => ticketIndex(L, 0, s, pages)).filter((i) => i < nums.length).map((i) => lab(nums[i]));
+    const pageFirst = nums.slice(0, L.perPage).map(lab);
+    const stackTitle = document.querySelector('#sOrder [data-order="stack"] b');
+    if (stackTitle) stackTitle.textContent = list ? "裁好疊起來就是名單順序（推薦）" : "裁好疊起來就連號（推薦）";
+    $("sOrderStackHint").textContent = !S.layout.stackCut
+      ? (list ? "整疊一起裁，再把各疊依序疊好就是名單的順序，不用一張張整理。" : "整疊一起裁，再把各疊依序疊好就是連號，不用一張張整理。")
+      : list
+        ? `第 1 頁是 ${first.join("、")}。整疊一起裁，再把 ${Math.min(L.perPage, nums.length)} 疊依序疊好，就跟名單一樣從「${lab(nums[0])}」排到「${lab(nums[nums.length - 1])}」，同一組的人會在一起，方便分發。`
+        : `第 1 頁是 ${first.join("、")}。整疊一起裁，再把 ${Math.min(L.perPage, nums.length)} 疊依序疊好，就是 ${nums[0]}～${nums[nums.length - 1]} 連號，不用一張張整理。`;
+    $("sOrderPageHint").textContent = `第 1 頁是 ${pageFirst.join("、")}。裁好後要一張一張${list ? "照名單" : ""}整理順序。`;
     document.querySelectorAll("#sOrder .fit-opt").forEach((lab) => {
       const on = (lab.dataset.order === "stack") === !!S.layout.stackCut;
       lab.classList.toggle("on", on); lab.querySelector("input").checked = on;

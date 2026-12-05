@@ -52,6 +52,11 @@ export const SIZES = [
 
 // 用途範本
 const F_IMPACT = FONTS.find((f) => f.t.startsWith("Impact")).v;
+// 名單券的範例名單（用途範本、「幫我做一張」共用）。名單還是這份時，畫面會提醒「這是範例」，
+// 貼上新名單會整份換掉，下載前也會再問一次，免得把範例名字印出來
+export const SAMPLE_LIST = "小組\t姓名\n腓立比小組\t進發\n腓立比小組\t建志\n毘努伊勒小組\t淑閔\n加利利小組\t阿蘭\n伯特利小組\t惠子\n多加小組\t淑如";
+export const isSampleList = (t) => String(t || "").replace(/\r/g, "").trim() === SAMPLE_LIST;
+
 export const PRESETS = {
   lottery: {
     label: "摸彩券（長條、左右各一個編號）", name: "摸彩券", ticket: { w: 215.9, h: 69.5 }, num: { digits: 6, end: 250 }, data: "seq",
@@ -90,7 +95,7 @@ export const PRESETS = {
   },
   listraffle: {
     label: "名單摸彩券（每人一張，A4 十格）", name: "名單摸彩券", ticket: { w: 95, h: 52 }, num: { digits: 3 }, data: "list", replaceList: true,
-    list: "小組\t姓名\n腓立比小組\t進發\n腓立比小組\t建志\n毘努伊勒小組\t淑閔\n加利利小組\t阿蘭\n伯特利小組\t惠子\n多加小組\t淑如",
+    list: SAMPLE_LIST,
     layout: { paper: "A4", gap: 0 },
     fields: [
       { name: "標題", tpl: "讀經靈修紀錄摸彩券　2026.10月", x: 0.5, y: 0.13, size: 12, color: "#111827" },

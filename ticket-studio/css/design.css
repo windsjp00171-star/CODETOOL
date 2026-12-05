@@ -194,3 +194,4 @@ body.simple #pageCard:not(.open) { display: none; }
 .ng-del { min-height: 30px; border: 0; background: transparent; font-size: 18px; line-height: 1; color: var(--ink-3); cursor: pointer; }
 .ng-del:hover, .ng-del:focus-visible { color: var(--danger); background: var(--danger-tint); }
 .ng-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.s-line.is-sample { color: var(--danger); font-weight: 600; }

@@ -3,6 +3,7 @@
 import { $ } from "./util.js";
 import { app, defaultField } from "./state.js";
 import { tableToTSV, mainColumn } from "./numbers.js";
+import { isSampleList } from "./constants.js";
 import { refreshAll } from "./refresh.js";
 import { autoContrast } from "./background.js";
 import { createGrid } from "./grid.js";
@@ -62,6 +63,7 @@ export function startList() {
 export function initNameGrid() {
   grid = createGrid({
     head: $("ngHead"), body: $("ngBody"),
+    replaceOnPaste: () => isSampleList(app.S.data.list),
     onCommit(headers, rows) {
       const S = app.S;
       S.data.list = tableToTSV(headers, rows);

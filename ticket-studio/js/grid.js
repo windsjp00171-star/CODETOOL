@@ -15,6 +15,7 @@ const filled = (r) => r.some((v) => String(v || "").trim());
  * @param {HTMLElement} o.body 資料列
  * @param {(headers:string[], rows:string[][]) => void} o.onCommit 寫出（只含有內容的行）
  * @param {string} [o.firstCol] 沒有任何欄位時的第一欄名
+ * @param {() => boolean} [o.replaceOnPaste] 回傳 true 時，貼上整塊名單會先清掉原本的資料（例如原本是範例名單）
  * @param {object} [o.print] 有這個才會出現「印」勾勾：{ used(h), add(h), remove(h), rename(old,new), afterPaste(headers) }
  */
 export function createGrid(o) {
@@ -133,10 +134,14 @@ export function createGrid(o) {
     const text = (e.clipboardData || window.clipboardData).getData("text");
     if (!/[\t\n]/.test(text.trim())) return; // 單格貼上，照瀏覽器預設
     e.preventDefault();
+    const replacing = !!o.replaceOnPaste?.();
+    if (replacing) rows = [];
     const lines = text.replace(/\r/g, "").split("\n").filter((l) => l.trim()).map((l) => l.split("\t").map((v) => v.trim()));
     const inHead = inp.dataset.hcol != null;
-    const c0 = inHead ? +inp.dataset.hcol : +inp.dataset.col;
-    const r0 = inHead ? 0 : +inp.dataset.row;
+    // 取代範例名單、而且只貼一欄名字：放進「姓名」那一欄，不要放到「小組」
+    const nameCol = headers.findIndex((h) => /^(姓名|名字|name)$/i.test(h));
+    const c0 = inHead ? +inp.dataset.hcol : replacing && nameCol >= 0 && lines.every((l) => l.length === 1) ? nameCol : replacing ? 0 : +inp.dataset.col;
+    const r0 = inHead || !rows.length ? 0 : +inp.dataset.row;
     const orig = headers.length;
     const need = c0 + Math.max(...lines.map((l) => l.length));
     while (headers.length < need) { headers.push(uniqueName("欄位" + (headers.length + 1))); rows.forEach((r) => r.push("")); }

@@ -170,6 +170,7 @@
             <label class="box-field"><span id="sFromLabel">從幾號</span><input type="number" min="0" data-bind="num.start" /></label>
             <span class="range-dash" aria-hidden="true">→</span>
             <label class="box-field"><span id="sToLabel">到幾號</span><input type="number" min="0" data-bind="num.end" /></label>
+            <label class="box-field" id="sDigitsBox"><span>號碼長這樣</span><select data-bind="num.digits"><option value="1">1</option><option value="2">01</option><option value="3">001</option><option value="4">0001</option><option value="5">00001</option><option value="6">000001</option></select></label>
           </div>
           <div id="sListBox" hidden>
             <p class="hint">像 Excel 一樣：點格子打字，<kbd>Enter</kbd> 換下一行。欄位可以自己加（＋欄）、點欄名改名字；勾「印」的欄位會放到券上。左邊空著的格子會自動沿用上一行。也可以從 Excel 選一塊複製後貼上。</p>

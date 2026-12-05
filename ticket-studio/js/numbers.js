@@ -63,6 +63,8 @@ export const isList = () => app.S.data.mode === "list";
 export const recordFor = (n) => (isList() ? recordMap().get(n) : null);
 // 名單模式下用來代表一個人的簡短文字（前兩欄）
 export const recordLabel = (n) => { const r = recordFor(n); return r ? Object.values(r).filter(Boolean).slice(0, 2).join("・") : ""; };
+// 名單模式：這張券是誰（主要欄位，例如姓名）；連續號碼就是號碼本身
+export const whoIs = (n) => { const r = recordFor(n); if (!r) return n; return r[mainColumn(parseList(app.S.data.list).headers)] || recordLabel(n) || n; };
 export const outName = () => String(app.S.meta?.name || "票券").replace(/[\\/:*?"<>|]/g, "");
 export const padNumber = (n) => String(parseInt(n, 10)).padStart(digits(), "0");
 
