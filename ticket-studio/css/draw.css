@@ -131,7 +131,7 @@ table.win tr.absent td:last-child, table.win tr.absent td:nth-last-child(2) { te
 
 /* ---------- 獨立投影視窗 ---------- */
 body.projector { background: var(--rich-black); overflow: hidden; }
-body.projector > :not(#show):not(.cf):not(#projHint):not(#stageBar):not(#stageMsg) { display: none !important; }
+body.projector > :not(#show):not(.cf):not(#projHint):not(#stageBar):not(#stageMsg):not(#setupDlg) { display: none !important; }
 body.projector #show { position: fixed; inset: 0; min-height: 100vh; gap: calc(1.6vh * var(--fit, 1)); box-shadow: none; overflow: hidden; }
 /* 抽獎網址頁：下面留出右下角按鈕的高度，得獎名單不會被按鈕擋住 */
 body.stage #show { padding-bottom: calc(64px + 4vh); }
@@ -204,3 +204,24 @@ body.projector #show .big.is-name { font-size: calc(12vw * var(--fit, 1)); }
 .sb-menu button { text-align: left; }
 #stageMsg { position: fixed; top: 3vh; left: 50%; transform: translateX(-50%); z-index: 7; padding: 8px 18px; background: rgba(255, 255, 255, 0.16); color: #fff; font-size: var(--fs-md); border-radius: var(--radius); }
 #stageMsg.bad { background: var(--danger); }
+#sbEntry { display: flex; gap: 8px; }
+#sbEntry[hidden] { display: none; }
+#sbNum { width: 11em; min-height: 52px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(0, 0, 0, 0.45); color: #fff; font: inherit; font-size: var(--fs-xl); font-weight: 700; letter-spacing: 0.04em; border-radius: var(--radius); }
+#stageBar button { white-space: nowrap; }
+@media (max-width: 640px) {
+  #stageBar { left: 3vw; right: 3vw; flex-wrap: wrap; justify-content: flex-end; }
+  #sbEntry { flex: 1 1 100%; min-width: 0; }
+  #sbNum { flex: 1; width: auto; min-width: 0; }
+  body.stage.ticket #show { padding-bottom: 150px; }
+}
+#sbNum::placeholder { color: rgba(255, 255, 255, 0.55); font-weight: 400; }
+#setupDlg { width: min(520px, 92vw); padding: 20px 22px; border: 1px solid rgba(255, 255, 255, 0.3); background: #1b1f22; color: #fff; border-radius: var(--radius); }
+#setupDlg::backdrop { background: rgba(0, 0, 0, 0.6); }
+#setupDlg h2 { margin: 0 0 12px; font-size: var(--fs-xl); }
+#setupDlg label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: var(--fs-sm); }
+#setupDlg .setup-check { flex-direction: row; align-items: center; gap: 8px; }
+#setupDlg textarea, #setupDlg input[type="text"] { padding: 8px 10px; border: 1px solid rgba(255, 255, 255, 0.4); background: #0b0d0e; color: #fff; font: inherit; font-size: var(--fs-md); border-radius: var(--radius); }
+#setupDlg .setup-note { margin: 0 0 12px; color: rgba(255, 255, 255, 0.65); font-size: var(--fs-xs); }
+#setupDlg .setup-btns { display: flex; justify-content: flex-end; gap: 8px; }
+#setupDlg button { min-height: 40px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.08); color: #fff; font: inherit; cursor: pointer; border-radius: var(--radius); }
+#setupDlg .sb-pick { background: var(--magenta); border-color: var(--magenta); font-weight: 800; }

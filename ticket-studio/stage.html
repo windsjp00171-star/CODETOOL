@@ -14,7 +14,7 @@
   <script type="module" src="js/stage.js"></script>
 </head>
 <body class="projector stage">
-  <!-- 抽獎網址：名單、獎項都在網址 # 後面，打開就能抽，不用先進票券工作室設定 -->
+  <!-- 抽獎網址：名單（或這批券的號碼範圍）、獎項都在網址 # 後面，打開就能抽，不用先進票券工作室設定 -->
   <div class="show" id="show">
     <i class="reg r-t" aria-hidden="true"></i><i class="reg r-b" aria-hidden="true"></i><i class="reg r-l" aria-hidden="true"></i><i class="reg r-r" aria-hidden="true"></i>
     <div class="title" id="showTitle"></div>
@@ -27,12 +27,29 @@
     <div class="show-bar" aria-hidden="true"></div>
   </div>
   <div id="stageMsg" role="status" hidden></div>
+  <dialog id="setupDlg" aria-labelledby="setupTitle">
+    <form method="dialog" id="setupForm">
+      <h2 id="setupTitle">獎項與作廢號碼</h2>
+      <label><span>獎項（一行一個：名稱 名額，依抽獎順序）</span><textarea id="setupPrizes" rows="6" placeholder="參加獎 10&#10;三獎 5&#10;頭獎 1"></textarea></label>
+      <label><span>未發出／作廢的號碼（例如 13, 200-250）</span><input type="text" id="setupVoids" /></label>
+      <label class="setup-check" id="setupVerifyRow"><input type="checkbox" id="setupVerify" /> 登記時核對券上的驗證碼</label>
+      <p class="setup-note">只改這台電腦上的設定。已經抽出的結果不會變。</p>
+      <div class="setup-btns"><button type="button" id="setupCancel">取消</button><button type="submit" id="setupSave" class="sb-pick">儲存</button></div>
+    </form>
+  </dialog>
   <div id="stageBar">
+    <!-- 印好的券：從箱子抽出來，把券號打進來 -->
+    <form id="sbEntry" hidden autocomplete="off">
+      <input type="text" id="sbNum" enterkeyhint="done" placeholder="抽出的券號" aria-label="抽出的券號（有驗證碼就一起打，例如 000123 AB7K）" />
+      <button type="submit" class="sb-pick">登記</button>
+    </form>
     <button type="button" class="sb-pick" id="sbPick">抽出</button>
     <button type="button" id="sbAbsent" title="上一位不在現場：這位不會再被抽到，名額空出來再抽一位">上一位不在現場</button>
     <details id="sbMore">
       <summary title="更多">⋯</summary>
       <div class="sb-menu">
+        <button type="button" id="sbRandom" hidden>電腦隨機抽一張</button>
+        <button type="button" id="sbSetup" hidden>獎項、作廢號碼…</button>
         <button type="button" id="sbFull">全螢幕</button>
         <button type="button" id="sbCsv">下載得獎名單（CSV）</button>
         <button type="button" id="sbReset" class="danger">清除結果重新抽</button>

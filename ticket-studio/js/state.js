@@ -28,7 +28,7 @@ export const defaultState = () => ({
     defaultField({ id: "f2", name: "右編號", x: 0.92, y: 0.88, color: "#ffffff" }),
   ],
   layout: { paper: "A4", orient: "portrait", cols: 1, rows: 4, margin: 5, gap: 0, stackCut: true, cutMarks: true, cutLines: true, fit: "save" },
-  out: { dpi: 200, noBg: false },
+  out: { dpi: 200, noBg: false, cover: true }, // cover：PDF 第一頁印抽獎封面（QR Code）
   meta: { name: "摸彩券", preset: "lottery" },
   data: { mode: "seq", list: "", names: "" }, // names：簡易模式裡照平常習慣打的名單（會轉成 list）
   gen: { title: "年終尾牙摸彩", sub: "", note: "", theme: "red", stub: true, name: true, phone: false, active: false,

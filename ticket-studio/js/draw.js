@@ -4,7 +4,7 @@
 // 結果都同步到投影視窗。
 import { LS } from "./constants.js";
 import { $, num, el, ls, randomId, downloadCSV, infoLine, setMarked } from "./util.js";
-import { buildNumbers, parseRanges, codeFor, usesCode, recordLabel, isList, padNumber, parseList, mainColumn, tableToTSV } from "./numbers.js";
+import { buildNumbers, parseRanges, codeFor, usesCode, recordLabel, isList, padNumber, parseList, mainColumn, tableToTSV, digits, codeLen, whoIs } from "./numbers.js";
 import { app } from "./state.js";
 import { createGrid } from "./grid.js";
 import { renderGroups, fitShow } from "./showlist.js";
@@ -140,7 +140,9 @@ function renderMode() {
   $("entryForm").hidden = L; $("pickRow").hidden = !L;
   $("btnRandom").hidden = L; $("btnCam").hidden = L || !("BarcodeDetector" in window);
   $("voidBox").hidden = $("verifyBox").hidden = L;
-  $("stageBlock").hidden = !L; $("statsNo").textContent = L ? "5" : "4";
+  $("stageHint").textContent = L ? "名單、獎項、標題都包進一個網址。傳給同工，點開就能抽，不用進來設定；也可以放進 PowerPoint 投影片裡。"
+    : "這批券的號碼範圍、驗證碼、獎項都包進一個網址。抽獎那天換電腦、換手機也能登記，不用搬檔案。下載 PDF 時第一頁也會印這個網址的 QR Code。";
+  $("stageOut").hidden = true;
   $("prizeHint").textContent = L ? "從第一個獎開始抽，抽滿了自動換下一個；也可以在右邊手動切換。" : "登記時會自動填入第一個還沒抽滿的獎項，也可以在右邊手動切換。";
   $("absentLabel").textContent = L ? "上一位不在現場（作廢後再抽一位）" : "上一位未到場（作廢後再抽一張）";
   $("liveTitle").textContent = L ? "現場抽獎" : "現場登記";
@@ -153,6 +155,20 @@ const focusEntry = () => (byList() ? $("btnPick") : $("entryNum")).focus();
 // 抽獎網址是「按下去那一刻」的名單、獎項、標題；之後改了要提醒重新產生
 function markStale() {
   if (!$("stageOut").hidden) $("stageNote").textContent = "⚠ 名單、獎項或標題改過了，請重新按「產生抽獎網址」，舊網址還是舊的內容。";
+}
+
+// 印好的券的抽獎網址：這批券怎麼印的（號碼範圍、跳過的號碼、驗證碼金鑰）＋獎項、標題、作廢號碼。
+// 做券和抽獎常常不同天、不同電腦，網址帶著這些資料，現場任何裝置打開就能登記。
+// 有用驗證碼時金鑰也在網址裡：拿到網址就算得出驗證碼，所以只給工作人員。
+export async function ticketStageUrl() {
+  const S = app.S, { nums, err } = buildNumbers();
+  if (err || !nums.length) return { err: err || "沒有可抽的號碼" };
+  const d = { k: "t", t: D.title || S.meta?.name || "", p: D.prizes.map((p) => [p.name, p.qty]), dg: digits(), s: Math.floor(num(S.num.start, 1)), x: D.voidList || "" };
+  if (isList()) d.L = nums.map((n) => whoIs(n));
+  else Object.assign(d, { e: Math.floor(num(S.num.end, 1)), xd: S.num.exDigits || "", xl: S.num.exList || "" });
+  if (usesCode()) Object.assign(d, { c: [S.num.seed, codeLen()], vf: 1 });
+  const url = new URL("stage.html", location.href); url.search = ""; url.hash = await packStage(d);
+  return { url: url.href, count: nums.length, code: !!d.c, first: nums[0], last: nums[nums.length - 1] };
 }
 
 let prizeEditing = false; // 已開始登記後，獎項預設收成摘要
@@ -477,6 +493,16 @@ export function initDraw() {
   });
   // 抽獎網址：網址是「按下去那一刻」的名單和獎項，之後改了要重新產生
   $("btnStageUrl").onclick = async () => {
+    if (!byList()) {
+      if (!D.prizes.length) return msg("err", "請先設定獎項。");
+      const r = await ticketStageUrl();
+      if (r.err) return msg("err", r.err);
+      $("stageUrl").value = r.url; $("stageOut").hidden = false;
+      $("stageNote").textContent = `這批券：${r.first}～${r.last}，共 ${r.count} 張；${D.prizes.length} 個獎項。` + (r.code
+        ? "網址裡有驗證碼的金鑰，拿到網址就算得出驗證碼：只傳給工作人員，不要貼到公開的群組。"
+        : "") + "獎項和作廢號碼在抽獎頁還可以改。抽獎結果存在打開網址的那台電腦，跟這裡的紀錄分開。";
+      return;
+    }
     const { headers, records } = parseList(D.people);
     if (!records.length) { msg("err", "名單還是空的，先在第 1 步輸入名單。"); pgrid.focusCell(0, 0); return; }
     if (!D.prizes.length) return msg("err", "請先設定獎項。");

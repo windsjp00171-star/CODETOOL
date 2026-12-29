@@ -2,11 +2,13 @@
 import { ensureFieldFonts } from "./fonts.js";
 import { $, num, el, tick, downloadBlob, downloadCSV, setStatus } from "./util.js";
 import { app, newSeed } from "./state.js";
-import { buildNumbers, fieldText, outName, codeFor, isList, whoIs } from "./numbers.js";
+import { buildNumbers, fieldText, outName, codeFor, isList, whoIs, usesCode } from "./numbers.js";
 import { isSampleList } from "./constants.js";
 import { computeLayout, ticketIndex, cutGeometry, ticketSize, stackInfo } from "./geometry.js";
 import { renderField, makeBgFull, bgCrop, cropCanvas } from "./render.js";
 import { refreshAll } from "./refresh.js";
+import { coverCanvas } from "./cover.js";
+import { ticketStageUrl, D } from "./draw.js";
 
 function setBusy(on, text) {
   app.busy = on;
@@ -48,8 +50,23 @@ export async function exportPdf() {
       return bgVariants.get(key);
     };
     const g = cutGeometry(L);
+    const list = isList(), stk = stackInfo(nums, L, list ? whoIs : undefined);
+    // 第一頁：主辦單位用的抽獎封面（QR Code 帶著這批券的抽獎設定）
+    let cover = null;
+    if (S.out.cover !== false) {
+      const tk = await ticketStageUrl();
+      if (!tk.err) {
+        const skip = list ? "" : [S.num.exDigits ? `含有 ${S.num.exDigits} 的號碼` : "", S.num.exList || ""].filter(Boolean).join("、");
+        cover = coverCanvas(L, Math.min(pxmm, 200 / 25.4), {
+          title: D.title || S.meta?.name || outName(), url: tk.url,
+          range: `${tk.first}～${tk.last}，共 ${tk.count} 張${list ? "（名單券，每人一張）" : ""}`, skip, code: tk.code && usesCode(),
+          prizes: D.prizes.map((p) => `${p.name} ${p.qty} 名`).join("、"), stack: stk,
+        });
+        doc.addImage(cover.canvas.toDataURL("image/png"), "PNG", 0, 0, L.pw, L.ph, "cover", "FAST");
+      }
+    }
     for (let p = 0; p < pages; p++) {
-      if (p > 0) doc.addPage([L.pw, L.ph], orientation);
+      if (p > 0 || cover) doc.addPage([L.pw, L.ph], orientation);
       L.slots.forEach((slot, s) => {
         const idx = ticketIndex(L, p, s, pages);
         if (idx >= nums.length) return;
@@ -80,10 +97,12 @@ export async function exportPdf() {
       await tick();
     }
     doc.save(`${outName()}_${fileRange(nums)}.pdf`);
-    setBusy(false, `已下載 PDF：${pages} 頁、${nums.length} 張。列印時請選「實際大小 / 100%」。`);
-    $("printDlgTitle").textContent = `PDF 已下載（${pages} 頁、${nums.length} 張）`;
-    const list = isList();
-    const stk = stackInfo(nums, L, list ? whoIs : undefined), li = $("printDlgStack");
+    const total = pages + (cover ? 1 : 0);
+    setBusy(false, `已下載 PDF：${total} 頁、${nums.length} 張${cover ? "（第 1 頁是抽獎封面）" : ""}。列印時請選「實際大小 / 100%」。`);
+    $("printDlgTitle").textContent = `PDF 已下載（${total} 頁、${nums.length} 張）`;
+    $("printDlgCover").hidden = !cover;
+    $("printDlgCoverQr").textContent = cover && !cover.qr ? "（這次網址太長，封面上沒有 QR Code，請到「抽獎」分頁複製網址。）" : "";
+    const li = $("printDlgStack");
     li.hidden = !stk;
     if (stk) li.replaceChildren(el("b", null, `裁好後會有 ${stk.length} 疊`), list ? "（每頁同一個位置的券疊成一疊）。依序疊起來就是名單的順序：" : "（每頁同一個位置的券疊成一疊）。依序疊起來就是連號：",
       el("ol", { className: "stack-list" }, ...stk.map((t) => el("li", null, t))));

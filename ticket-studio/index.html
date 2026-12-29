@@ -217,6 +217,7 @@
             <label class="fit-opt" data-order="stack"><input type="radio" name="sOrder" value="stack" /><span class="fit-text"><b>裁好疊起來就連號（推薦）</b><small id="sOrderStackHint"></small></span></label>
             <label class="fit-opt" data-order="page"><input type="radio" name="sOrder" value="page" /><span class="fit-text"><b>每頁依序排</b><small id="sOrderPageHint"></small></span></label>
           </fieldset>
+          <label class="check"><input type="checkbox" data-bind="out.cover" /> 第一頁加印抽獎封面（QR Code，換電腦也能抽；多 1 頁）</label>
           <button type="button" class="btn btn-primary btn-block" id="sPdf"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>下載 PDF 去列印</span></button>
           <p class="status" id="sStatus" role="status"></p>
         </div>
@@ -392,6 +393,7 @@
         <div class="grid grid-2 adv">
           <label class="box-field"><span>解析度</span><select data-bind="out.dpi"><option value="150">150 dpi（檔案小）</option><option value="200">200 dpi</option><option value="300">300 dpi（印刷用）</option></select></label>
           <label class="check align-end"><input type="checkbox" data-bind="out.noBg" /> 只印編號（套印）</label>
+          <label class="check align-end"><input type="checkbox" data-bind="out.cover" /> 第一頁加印抽獎封面</label>
         </div>
         <button type="button" class="btn btn-primary btn-block" id="btnPdf"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>下載拼版 PDF</span></button>
         <button type="button" class="btn btn-quiet btn-block adv" id="btnZip"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><span>下載全部單張圖片（ZIP）</span></button>
@@ -507,9 +509,9 @@
         </details>
       </section>
 
-      <section class="block" id="stageBlock" hidden>
+      <section class="block" id="stageBlock">
         <h2><span class="block-no">4</span>做成抽獎網址</h2>
-        <p class="hint">名單、獎項、標題都包進一個網址。傳給同工，點開就能抽，不用進來設定；也可以放進 PowerPoint 投影片裡。</p>
+        <p class="hint" id="stageHint">名單、獎項、標題都包進一個網址。傳給同工，點開就能抽，不用進來設定；也可以放進 PowerPoint 投影片裡。</p>
         <button type="button" class="btn btn-ink btn-small" id="btnStageUrl"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><span>產生抽獎網址</span></button>
         <div id="stageOut" hidden>
           <input type="text" id="stageUrl" readonly aria-label="抽獎網址" />
@@ -530,7 +532,7 @@
       </section>
 
       <section class="block">
-        <h2><span class="block-no" id="statsNo">4</span>統計與匯出</h2>
+        <h2><span class="block-no" id="statsNo">5</span>統計與匯出</h2>
         <dl class="tally">
           <div><dt id="statIssuedL">發出</dt><dd id="statIssued" class="num">0</dd></div>
           <div><dt>已得獎</dt><dd id="statWon" class="num">0</dd></div>
@@ -699,6 +701,7 @@
     <ul>
       <li>選錯的話，印出來會變小，跟設定的尺寸不一樣。</li>
       <li>自己裁切時，沿著紙張四周的<b>黑色短線</b>對齊裁下。</li>
+      <li id="printDlgCover" hidden><b>第 1 頁是「主辦單位用」的抽獎封面</b>，不用裁、不要發出去。跟券一起收好，抽獎那天用手機掃上面的 QR Code 就能登記，換電腦也可以。<span id="printDlgCoverQr"></span></li>
       <li id="printDlgStack" hidden></li>
       <li id="printDlgDraw">活動當天，到上方「<b>抽獎</b>」分頁登記中獎號碼。</li>
     </ul>

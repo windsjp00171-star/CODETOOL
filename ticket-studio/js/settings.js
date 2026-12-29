@@ -24,7 +24,7 @@ function initBindings() {
       if (node.type === "number" || p === "out.dpi" || p === "num.digits") { const n = parseFloat(v); if (!Number.isFinite(n)) return; v = n; }
       setPath(p, v);
       // 同一個設定在簡易、完整面板各有一個欄位：另一個也跟著更新
-      document.querySelectorAll(`[data-bind="${p}"]`).forEach((o) => { if (o !== node && o.type !== "checkbox") o.value = v; });
+      document.querySelectorAll(`[data-bind="${p}"]`).forEach((o) => { if (o === node) return; if (o.type === "checkbox") o.checked = !!v; else o.value = v; });
       if (/^ticket\.(w|h)$/.test(p)) app.autoNote = null; // 自己改了尺寸，先前的自動調整說明就不適用
       // 簡易模式：換尺寸、紙張、出血時自動重新排版
       if (app.simpleUI && /^(ticket\.(w|h|bleed)|layout\.paper)$/.test(p)) autoLayout();
