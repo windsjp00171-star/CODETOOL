@@ -147,6 +147,7 @@ body.simple #pageCard:not(.open) { display: none; }
 .drop-hint .ic { width: 26px; height: 26px; color: var(--magenta); }
 
 @media (max-width: 960px) {
+  .wide-only { display: none; }
   .stage-wrap { margin: 12px; }
   .legend { margin-left: 0; }
 }

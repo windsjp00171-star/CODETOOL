@@ -53,7 +53,13 @@ export function downloadBlob(blob, filename) {
 }
 
 export function downloadCSV(rows, filename) {
-  const esc = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const esc = (v) => {
+    let s = String(v ?? "");
+    // 名單裡以 = + - @ 開頭的內容，Excel 會當成公式執行；前面加 ' 讓它只是文字。
+    // 我們自己刻意寫的 ="000001"（保留開頭的 0）不受影響
+    if (/^[=+\-@\t\r]/.test(s) && !/^="[^"]*"$/.test(s)) s = "'" + s;
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
   const body = "﻿" + rows.map((r) => r.map(esc).join(",")).join("\r\n");
   downloadBlob(new Blob([body], { type: "text/csv;charset=utf-8" }), filename);
 }

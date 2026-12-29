@@ -59,9 +59,9 @@
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e6007e' stroke-width='3'/%3E%3Cpath d='M16 2v28M2 16h28' stroke='%23e6007e' stroke-width='3'/%3E%3C/svg%3E" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&amp;text=0123456789/&amp;display=swap" />
@@ -133,6 +133,7 @@
           <button type="button" id="btnInstall" hidden title="裝好之後，桌面和開始選單會有「票券工作室」，點一下就打開，不用再開瀏覽器找網址"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><span>安裝到電腦桌面<small>以後點桌面圖示就打開</small></span></button>
           <hr class="gap" />
           <button type="button" id="btnReset" class="danger"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg><span>恢復預設<small>清除所有設定</small></span></button>
+          <button type="button" id="btnWipe" class="danger" title="名單、得獎紀錄、AI 金鑰等全部從這台電腦刪掉。用教會或公司的公用電腦時，活動結束後按一下"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg><span>清除這台電腦上的資料<small>公用電腦用完請按</small></span></button>
         </div>
       </div>
     </div>
@@ -193,7 +194,7 @@
             </div>
           </div>
           <p class="hint" id="sNoNumHint" hidden>這次的券<b>沒有印號碼</b>，上面只是決定要印幾張（例如 1 → 300 就是印 300 張）。要號碼的話按下面「加一個號碼」。<br />沒有號碼的券，抽獎當天就不能用「抽獎」分頁核對號碼。</p>
-          <p class="hint">在右邊的預覽上：<b>拖曳</b>號碼可以移動位置，<b>點一下</b>可以放大縮小、換顏色。</p>
+          <p class="hint">在<span class="wide-only">右邊的</span>預覽上：<b>拖曳</b>號碼可以移動位置，<b>點一下</b>可以放大縮小、換顏色。</p>
           <div class="s-adds">
             <button type="button" class="btn btn-quiet btn-small" id="sAddNum"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>再加一個號碼（例如存根）</span></button>
             <button type="button" class="btn btn-quiet btn-small" id="sAddBlank"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>加填寫欄（例如：通關密語＿＿）</span></button>

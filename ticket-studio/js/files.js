@@ -49,4 +49,12 @@ export function initFiles() {
     app.S = defaultState(); clearBackground(); app.selId = app.S.fields[0].id; app.page = 0;
     $("bgInput").value = ""; setBgName(null); syncBindings(); refreshAll();
   };
+  // 公用電腦：把這個工具存在這台電腦上的所有東西都刪掉（名單、得獎紀錄、抽獎網址的結果、AI 金鑰…）
+  $("btnWipe").onclick = () => {
+    if (!confirm("要把這台電腦上票券工作室的所有資料刪掉嗎？\n\n包含：券的設定與底圖、名單、獎項、得獎紀錄、抽獎網址的結果、記住的 AI 金鑰。\n刪掉就救不回來，需要的話請先「存成檔案」。")) return;
+    try { Object.keys(localStorage).filter((k) => k.startsWith("ticketStudio.")).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* 瀏覽器不給存取就算了 */ }
+    try { Object.keys(sessionStorage).filter((k) => k.startsWith("ticketStudio.")).forEach((k) => sessionStorage.removeItem(k)); } catch (e) { /* 同上 */ }
+    alert("已經清除。頁面會重新整理。");
+    location.reload();
+  };
 }

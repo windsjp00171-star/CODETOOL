@@ -1,7 +1,7 @@
 // 離線用的 service worker（安裝成電腦上的 App 之後，沒有網路也能打開）。
 // 自己網站的檔案「網路優先」：有網路就拿最新版，所以改版後不會卡在舊版；沒網路才用存起來的。
 // CDN 的程式庫和字型網址裡有版本號，內容不會變，存一次就一直用。
-const CACHE = "ticket-studio-v1"; // 改了 SHELL 的內容才需要改版號
+const CACHE = "ticket-studio-v2"; // 改了 SHELL 的內容才需要改版號
 const SHELL = [
   "./", "index.html", "stage.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
