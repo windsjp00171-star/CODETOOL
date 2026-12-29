@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] — 2026-12-29
+
+### Changed
+- 搜尋引擎：網頁標題、說明、分享預覽改成同時涵蓋「摸彩券製作」和「尾牙線上抽獎／名單抽獎」；結構化資料補上名單直接抽、簡報筆、抽獎網址、可安裝到桌面
+- 常見問題新增 2 題：「沒有印券可以直接用名單抽嗎？」「抽獎可以投影、用簡報筆抽，或放進 PowerPoint 嗎？」（網頁與 FAQPage 結構化資料同步）
+- llms.txt、README 的抽獎說明更新為現在的功能
+
+### Added
+- sitemap.xml，可以在 Google Search Console 提交
+
 ## [Unreleased] — 2026-12-18
 
 ### Changed

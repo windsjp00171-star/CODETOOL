@@ -8,13 +8,13 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="票券工作室" />
-  <title>票券工作室｜免費線上摸彩券・號碼牌・入場券製作與抽獎工具</title>
-  <meta name="description" content="免費線上製作摸彩券、號碼牌、入場券、餐券與名牌：放上圖片、自動連號、排成 A4 PDF 直接列印，裁好疊起來就連號。附現場抽獎登記與投影。不用註冊，資料不上傳。" />
+  <title>免費摸彩券・號碼牌製作與尾牙線上抽獎｜票券工作室</title>
+  <meta name="description" content="免費線上製作摸彩券、號碼牌、入場券、餐券與名牌，自動連號、排成 A4 PDF 直接列印。尾牙、活動抽獎可以抽印好的券，也可以直接貼名單讓電腦隨機抽，支援投影與簡報筆。不用註冊，資料不上傳。" />
   <link rel="canonical" href="https://windsjp00171-star.github.io/CODETOOL/ticket-studio/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:title" content="票券工作室｜免費摸彩券・號碼牌製作與抽獎工具" />
-  <meta property="og:description" content="放上圖片、自動連號、下載 PDF 直接列印；附現場抽獎登記與投影。免費、不用註冊。" />
+  <meta property="og:title" content="票券工作室｜免費摸彩券製作・尾牙線上抽獎" />
+  <meta property="og:description" content="放上圖片、自動連號、下載 PDF 直接列印；尾牙抽獎可貼名單隨機抽，支援投影與簡報筆。免費、不用註冊。" />
   <meta property="og:url" content="https://windsjp00171-star.github.io/CODETOOL/ticket-studio/" />
   <meta property="og:image" content="https://windsjp00171-star.github.io/CODETOOL/ticket-studio/og.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -28,14 +28,14 @@
         "@type": "WebApplication",
         "name": "票券工作室",
         "url": "https://windsjp00171-star.github.io/CODETOOL/ticket-studio/",
-        "description": "免費線上製作摸彩券、號碼牌、入場券、餐券與名牌的編號印刷工具，可自動連號、拼版輸出 PDF，並附現場抽獎登記與投影。",
-        "applicationCategory": "DesignApplication",
+        "description": "免費線上製作摸彩券、號碼牌、入場券、餐券與名牌的編號印刷工具，可自動連號、拼版輸出 PDF；也是尾牙與活動的線上抽獎工具，可抽印好的券或直接用名單隨機抽，支援投影與簡報筆。",
+        "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "任何有瀏覽器的裝置",
         "browserRequirements": "需要支援 JavaScript 的現代瀏覽器",
         "inLanguage": "zh-Hant",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
-        "featureList": ["連續編號與補零", "裁好疊起來就連號的疊切排序", "A4／A3／B4／Letter 拼版輸出 PDF", "自動 3 mm 出血與裁切線", "Excel／CSV 名單套印", "QR Code 與防偽驗證碼", "現場抽獎登記與投影"]
+        "featureList": ["連續編號與補零", "裁好疊起來就連號的疊切排序", "A4／A3／B4／Letter 拼版輸出 PDF", "自動 3 mm 出血與裁切線", "Excel／CSV 名單套印", "QR Code 與防偽驗證碼", "現場抽獎登記與投影", "名單直接抽（電腦隨機抽獎，同一人不重複中獎）", "簡報筆抽獎與得獎名單投影", "抽獎網址，可放進 PowerPoint", "可安裝到電腦桌面、離線使用"]
       },
       {
         "@type": "FAQPage",
@@ -50,7 +50,9 @@
           { "@type": "Question", "name": "列印 PDF 時要注意什麼？", "acceptedAnswer": { "@type": "Answer", "text": "列印時請選「實際大小」或「100%」，不要選「符合頁面」，否則券的尺寸會跑掉、裁切線也對不上。" } },
           { "@type": "Question", "name": "什麼是出血？自己印需要嗎？", "acceptedAnswer": { "@type": "Answer", "text": "出血是背景往外多畫的一圈（通常 3 mm），因為印刷廠裁紙時刀子可能偏 1～2 mm，多畫一圈才不會露白邊。送印刷廠時選「送印刷廠」會自動加上；自己用印表機印，或背景是白色時不需要。" } },
           { "@type": "Question", "name": "我的圖片和資料會上傳到網路嗎？", "acceptedAnswer": { "@type": "Answer", "text": "不會。圖片、號碼和設定都只存在你自己的瀏覽器裡。唯一例外是使用「AI 畫背景」時，你輸入的描述會用你自己的金鑰送到 Google Gemini 或 OpenAI 產生圖片。" } },
-          { "@type": "Question", "name": "可以用來辦現場抽獎嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。在「抽獎」分頁設定獎項與名額，從箱子抽出實體券後輸入號碼或掃 QR Code，系統會擋下不在範圍、已作廢、重複中獎的號碼，並可開投影視窗顯示得獎號碼。沒有印券也可以：選「名單直接抽」，貼上名單由電腦隨機抽，同一個人不會中兩次。紀錄存在當天那台電腦的瀏覽器，結束後記得匯出 CSV。" } }
+          { "@type": "Question", "name": "可以用來辦現場抽獎嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。在「抽獎」分頁設定獎項與名額，從箱子抽出實體券後輸入號碼或掃 QR Code，系統會擋下不在範圍、已作廢、重複中獎的號碼，並可開投影視窗顯示得獎號碼。沒有印券也可以：選「名單直接抽」，貼上名單由電腦隨機抽，同一個人不會中兩次。紀錄存在當天那台電腦的瀏覽器，結束後記得匯出 CSV。" } },
+          { "@type": "Question", "name": "尾牙或活動抽獎，沒有印券可以直接用名單抽嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。到「抽獎」分頁選「名單直接抽」，從 Excel 貼上名單（可以有小組、部門等欄位），設定獎項和名額後按「抽出」，電腦用安全亂數隨機抽，一次可以抽 1 位或好幾位，一位一位揭曉。同一個人不會中兩次，名單裡有重複的人也會提醒。"} },
+          { "@type": "Question", "name": "抽獎可以投影、用簡報筆抽，或放進 PowerPoint 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。按「開啟投影視窗」把畫面拉到投影機，主持人按簡報筆的「下一頁」就會抽出下一位，下方會依獎項列出所有得獎名單。也可以按「產生抽獎網址」，把名單和獎項包成一個網址傳給同工，點開就是全螢幕抽獎畫面；這個網址可以放進 PowerPoint 的 Web Viewer 增益集，或在投影片放超連結，報告時不用切換視窗。"} }
         ]
       }
     ]
@@ -616,6 +618,8 @@
     <details><summary>什麼是出血？自己印需要嗎？</summary><p>出血是背景往外多畫的一圈（通常 3 mm），因為印刷廠裁紙時刀子可能偏 1～2 mm，多畫一圈才不會露白邊。送印刷廠時選「送印刷廠」會自動加上；自己用印表機印，或背景是白色時不需要。</p></details>
     <details><summary>我的圖片和資料會上傳到網路嗎？</summary><p>不會。圖片、號碼和設定都只存在你自己的瀏覽器裡。唯一例外是使用「AI 畫背景」時，你輸入的描述會用你自己的金鑰送到 Google Gemini 或 OpenAI 產生圖片。</p></details>
     <details><summary>可以用來辦現場抽獎嗎？</summary><p>可以。在「抽獎」分頁設定獎項與名額，從箱子抽出實體券後輸入號碼或掃 QR Code，系統會擋下不在範圍、已作廢、重複中獎的號碼，並可開投影視窗顯示得獎號碼。沒有印券也可以：選「名單直接抽」，貼上名單由電腦隨機抽，同一個人不會中兩次。紀錄存在當天那台電腦的瀏覽器，結束後記得匯出 CSV。</p></details>
+    <details><summary>尾牙或活動抽獎，沒有印券可以直接用名單抽嗎？</summary><p>可以。到「抽獎」分頁選「名單直接抽」，從 Excel 貼上名單（可以有小組、部門等欄位），設定獎項和名額後按「抽出」，電腦用安全亂數隨機抽，一次可以抽 1 位或好幾位，一位一位揭曉。同一個人不會中兩次，名單裡有重複的人也會提醒。</p></details>
+    <details><summary>抽獎可以投影、用簡報筆抽，或放進 PowerPoint 嗎？</summary><p>可以。按「開啟投影視窗」把畫面拉到投影機，主持人按簡報筆的「下一頁」就會抽出下一位，下方會依獎項列出所有得獎名單。也可以按「產生抽獎網址」，把名單和獎項包成一個網址傳給同工，點開就是全螢幕抽獎畫面；這個網址可以放進 PowerPoint 的 Web Viewer 增益集，或在投影片放超連結，報告時不用切換視窗。</p></details>
   </section>
 
   <div class="drop-hint" id="dropHint" hidden><div><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>放開滑鼠，就會把這張圖片當成券的圖片</div></div>
